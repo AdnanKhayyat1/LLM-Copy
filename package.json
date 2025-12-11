@@ -1,0 +1,111 @@
+{
+  "name": "llm-copy",
+  "displayName": "LLM Copy",
+  "description": "Copy code references in plain English format, perfect for pasting into Claude Code or other LLM tools",
+  "version": "1.0.0",
+  "publisher": "adnan-khayyat",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Snippets"
+  ],
+  "keywords": [
+    "llm",
+    "claude",
+    "copy",
+    "clipboard",
+    "ai",
+    "code reference"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#6366f1",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/llm-copy"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "llm-copy.copy",
+        "title": "LLM Copy"
+      },
+      {
+        "command": "llm-copy.copyWithContext",
+        "title": "LLM Copy (with surrounding context)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "llm-copy.copy",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "llm-copy.copyWithContext",
+        "key": "ctrl+shift+alt+l",
+        "mac": "cmd+shift+alt+l",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "llm-copy.copy",
+          "group": "9_cutcopypaste@100"
+        },
+        {
+          "command": "llm-copy.copyWithContext",
+          "group": "9_cutcopypaste@101"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "LLM Copy",
+      "properties": {
+        "llmCopy.includeWorkspaceName": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include workspace name in the copied reference"
+        },
+        "llmCopy.useRelativePath": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use relative path from workspace root instead of absolute path"
+        },
+        "llmCopy.showNotification": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show notification when content is copied"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.2",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
+
